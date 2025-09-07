@@ -1,3 +1,5 @@
+
+
 const numberFormat = new Intl.NumberFormat('pt-AO', {
     style: 'currency',
     currency: 'AOA',
