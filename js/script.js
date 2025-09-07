@@ -1,3 +1,11 @@
+const botaoVoltar = document.querySelector(".voltar")
+const sectionDetalhesProduto = document.querySelector(".produto_detalhes")
+const sectionProduto = document.querySelector(".produtos")
+
+/* ocultar o botão Voltar e a secção de detalhes do produtos */
+
+botaoVoltar.style.display = "none"
+sectionDetalhesProduto.style.display = "none"
 
 
 const numberFormat = new Intl.NumberFormat('pt-AO', {
@@ -37,7 +45,24 @@ const generateCard = async () => {
         const listatProduto = document.querySelector('.lista_produtos')
         listatProduto.appendChild(card)
 
+        card.addEventListener('click', () => {
+            // mostrar botão Voltar e página de detalhes do produto
+
+            sectionProduto.style.display = "none"
+
+            sectionDetalhesProduto.style.display = "grid"
+            botaoVoltar.style.display = "block"
+        })
+        
     })
 }
 
 generateCard()
+
+botaoVoltar.addEventListener('click', () => {
+    
+            sectionProduto.style.display = "flex"
+
+            sectionDetalhesProduto.style.display = "none"
+            botaoVoltar.style.display = "none"
+})
